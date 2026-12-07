@@ -1,0 +1,49 @@
+{
+  "format": "compass-evidence/v1",
+  "keyId": "demo-cerrado-coffee-2026",
+  "payload": {
+    "fictional": true,
+    "supplierId": "demo-cerrado-coffee",
+    "supplierName": "Cerrado Demo Coffee (FICTIONAL)",
+    "issueKey": "KAN-2",
+    "cnCode": "09011100",
+    "originCountry": "BR",
+    "eudr": {
+      "ddsReference": "DEMO-DDS-2026-000001 (FICTIONAL)",
+      "geolocation": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -47.0001,
+              -18.0001
+            ],
+            [
+              -46.999,
+              -18.0001
+            ],
+            [
+              -46.999,
+              -17.999
+            ],
+            [
+              -47.0001,
+              -17.999
+            ],
+            [
+              -47.0001,
+              -18.0001
+            ]
+          ]
+        ]
+      },
+      "harvestPeriod": "2026-05/2026-08",
+      "deforestationFreeSince": "2020-12-31"
+    },
+    "validFrom": "2026-06-01",
+    "validUntil": "2027-12-31",
+    "issuedAt": "2026-12-04T09:00:00Z"
+  },
+  "digest": "sha256:60d2d1afb5ab8305960ab36e92dfabc39e79c245723d2153c6ee4024e76c5364",
+  "signature": "Jr02U9k3WQAEnAS2Xtkl6RM0Wlj/5Qy96pvvKJF3fxa75MVohH9Qqs+wVJDNUDlzkCNVluHjeKQrXJTVxHg+DQ=="
+}

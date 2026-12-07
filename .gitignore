@@ -1,0 +1,10 @@
+node_modules/
+.forge/
+*.log
+.env
+demo/private/
+*.key
+*.pem
+.internal/
+.DS_Store
+.vercel/

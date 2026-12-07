@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Audit pack verifier · re-check a CBAM report without Jira</title>
+  <link rel="stylesheet" href="../passport/passport.css">
+  <link rel="stylesheet" href="./verifier.css">
+</head>
+<body>
+  <header class="mast">
+    <p class="eyebrow">CBAMVault · auditor side</p>
+    <h1>Audit pack verifier</h1>
+    <p class="lede">Re-check an importer's CBAM quarter report without access to their Jira and without trusting CBAMVault: every supplier signature, every audit chain and every euro figure is recomputed here with the same open-source engine.</p>
+    <p class="fine">Runs entirely in this browser, offline. Nothing is uploaded. What it cannot tell you: whether a public key really belongs to the supplier named next to it. Compare each fingerprint below with the one the supplier publishes (the carbon passport prints it as a QR code).</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="s1">
+      <h2 id="s1"><span class="step">1</span> Open an audit pack</h2>
+      <p class="fine">In Jira: project page <b>CBAM quarter report</b> &rarr; <b>Download audit pack</b>. Demo files: <code>demo/audit-pack-KAN.json</code> and <code>demo/audit-pack-KAN-edited.json</code>.</p>
+      <div class="actions">
+        <label class="filebtn primary-file">Choose audit pack (.json) <input id="pack" type="file" accept=".json,application/json"></label>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <section id="result" aria-labelledby="s2" hidden>
+      <h2 id="s2"><span class="step">2</span> Result</h2>
+      <p id="verdict" class="verdict" role="status"></p>
+      <dl class="facts">
+        <dt>Project</dt><dd id="project" class="mono"></dd>
+        <dt>Generated</dt><dd id="generated" class="mono"></dd>
+        <dt>Pack digest</dt><dd id="digest"></dd>
+        <dt>Total</dt><dd id="total" class="mono"></dd>
+      </dl>
+      <ul id="problems" class="error"></ul>
+
+      <h3>Supplier keys in this pack</h3>
+      <div class="scroll"><table id="keys"><thead><tr><th scope="col">Key ID</th><th scope="col">Supplier</th><th scope="col">Fingerprint</th><th scope="col">Status</th></tr></thead><tbody></tbody></table></div>
+
+      <h3>Shipments</h3>
+      <div class="scroll"><table id="ships"><thead><tr><th scope="col">Issue</th><th scope="col">Recheck</th><th scope="col">Emissions basis</th><th scope="col">Evidence</th><th scope="col">Audit chain</th><th scope="col" class="num">Report</th><th scope="col" class="num">Recomputed</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </main>
+
+  <footer>CBAMVault for Jira · MIT · the verifier is <code>src/lib/pack.js</code> + the CBAM engine in <code>src/lib</code>, bundled to <code>verifier/app.js</code>. Command line: <code>node scripts/verify-pack.mjs &lt;pack.json&gt;</code>. Figures are indicative estimates from published EU values, not a filing.</footer>
+  <script src="./app.js"></script>
+</body>
+</html>

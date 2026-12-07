@@ -1,0 +1,21 @@
+{
+  "format": "compass-evidence/v1",
+  "keyId": "demo-anatolia-steel-2026",
+  "payload": {
+    "fictional": true,
+    "supplierId": "demo-anatolia-steel",
+    "supplierName": "Anatolia Demo Steel (FICTIONAL)",
+    "installation": "DEMO-INSTALLATION-001 (fictional, BF/BOF)",
+    "cnCode": "72085120",
+    "originCountry": "TR",
+    "actualEmissions": 1.85,
+    "unit": "tCO2e per tonne of good (specific embedded emissions, direct + indirect)",
+    "reportingPeriod": "2026",
+    "verifier": "Example Verification Body (FICTIONAL)",
+    "validFrom": "2026-01-01",
+    "validUntil": "2027-06-30",
+    "issuedAt": "2026-12-04T09:00:00Z"
+  },
+  "digest": "sha256:07b7a9cecad122cc7dbcbfaca9792d86f463453b695b75c16e0259cfb0212737",
+  "signature": "RaYfCPKjtJxXKTPgzXkovzRU+SyWLE7aFQFIpNuqakNeP+U0zqGfnI5JvkoxV/tO3Pti4mHYS+Y0Rqgdu60yCQ=="
+}

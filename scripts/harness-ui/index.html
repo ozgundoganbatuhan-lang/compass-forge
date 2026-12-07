@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CBAMVault local harness - cut our CBAM bill</title>
+  <link rel="stylesheet" href="/harness.css">
+</head>
+<body>
+  <div class="banner" role="note"><strong>Local harness</strong> Real CBAMVault code (src/index.js, Ed25519 + SHA-256 verification, CBAM engine) against an in-memory Jira. Fictional suppliers, keys and emissions. The left pane replays the two actions a Rovo agent calls; it is not Atlassian Rovo.</div>
+  <div class="layout">
+    <aside class="agent" aria-label="Agent action replay">
+      <header class="agent-head"><span class="dot"></span><div><b>CBAMVault Trade Compliance</b><small>action replay · plan-exposure-reduction → request-evidence-bulk</small></div></header>
+      <ol id="chat" class="chat" aria-live="polite"></ol>
+      <form id="ask" class="ask">
+        <input id="prompt" value="Cut our CBAM bill for project = KAN" aria-label="Message">
+        <button class="primary" type="submit">Send</button>
+      </form>
+      <section class="supplier" aria-label="Supplier side (simulated)">
+        <h2>Supplier side <small>(simulated)</small></h2>
+        <p>Each supplier signs its carbon passport with its own Ed25519 key and attaches <code>*.evidence.json</code> to the request sub-task. One file is edited after signing.</p>
+        <div class="row"><button id="next" type="button">Next supplier answers</button><button id="auto" type="button">Auto-play</button><button id="reset" type="button" class="ghost">Reset</button></div>
+        <ol id="arrivals" class="arrivals"></ol>
+      </section>
+    </aside>
+    <main class="page">
+      <div class="crumbs">Projects / KAN (demo) / <b>CBAM bill tracker</b></div>
+      <iframe id="tracker" title="CBAM bill tracker" src="/tracker/"></iframe>
+    </main>
+  </div>
+  <script src="/harness.js"></script>
+</body>
+</html>

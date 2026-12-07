@@ -1,0 +1,23 @@
+{
+  "note": "FICTIONAL demo keys. Register each entry in the CBAMVault panel (Registered supplier keys).",
+  "keys": [
+    {
+      "keyId": "demo-anatolia-steel-2026",
+      "supplierId": "demo-anatolia-steel",
+      "supplierName": "Anatolia Demo Steel (FICTIONAL)",
+      "publicKey": "56cabb371af0b16becf5b89acf3211b96d8f505f602612f2abc1d4f72e05437d"
+    },
+    {
+      "keyId": "demo-cerrado-coffee-2026",
+      "supplierId": "demo-cerrado-coffee",
+      "supplierName": "Cerrado Demo Coffee (FICTIONAL)",
+      "publicKey": "b8159beecb90c4277ce469e8f49a506763e34b082d61268d90a9fc11ec575974"
+    },
+    {
+      "keyId": "demo-ege-aluminium-2026",
+      "supplierId": "demo-ege-aluminium",
+      "supplierName": "Ege Demo Aluminium (FICTIONAL)",
+      "publicKey": "4009bc0d89752ba163736eeac4981bade688371c3ec6b8f314792410fa22f702"
+    }
+  ]
+}

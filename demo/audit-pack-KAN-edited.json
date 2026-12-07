@@ -1,0 +1,739 @@
+{
+ "format": "cbamvault-audit-pack/v1",
+ "projectKey": "KAN",
+ "generatedAt": "2026-12-05T12:06:29.312Z",
+ "filters": {
+  "year": null,
+  "quarter": null,
+  "status": null
+ },
+ "engine": "CBAMVault deterministic engine (src/lib), MIT; EU default values: Implementing Regulation 2025/2621 as replaced by 2026/1740; benchmarks: 2025/2620",
+ "trustNote": "Compare every supplier key fingerprint with the one the supplier publishes before trusting a verified result.",
+ "supplierKeys": [
+  {
+   "keyId": "demo-anatolia-steel-2026",
+   "supplierId": "demo-anatolia-steel",
+   "supplierName": "Anatolia Demo Steel (FICTIONAL)",
+   "publicKey": "fafc4ffb5e31bc27c76534e142a698256607eca0d1b9bcd9a8de6511ff47e4e9",
+   "fingerprint": "sha256:8dd17202a8529e6a",
+   "revoked": false
+  },
+  {
+   "keyId": "demo-ege-aluminium-2026",
+   "supplierId": "demo-ege-aluminium",
+   "supplierName": "Ege Demo Aluminium (FICTIONAL)",
+   "publicKey": "501177b285c0005daa728896f023d79236519a1e356488df2925438d170219f9",
+   "fingerprint": "sha256:4283cd8128ab2663",
+   "revoked": false
+  },
+  {
+   "keyId": "demo-marmara-cement-2026",
+   "supplierId": "demo-marmara-cement",
+   "supplierName": "Marmara Demo Cement (FICTIONAL)",
+   "publicKey": "74984bfba69ad918617a0bf1c5c168d532bd3648435c14a682d22234bd8e0ef7",
+   "fingerprint": "sha256:1d0bbc1c0b475f1d",
+   "revoked": false
+  }
+ ],
+ "shipments": [
+  {
+   "issueKey": "KAN-1",
+   "inputs": {
+    "supplier": "Anatolia Demo Steel (FICTIONAL)",
+    "cnCode": "72085120",
+    "originCountry": "TR",
+    "tonnes": 100,
+    "importYear": 2026,
+    "quarter": 3
+   },
+   "evidence": {
+    "format": "compass-evidence/v1",
+    "keyId": "demo-anatolia-steel-2026",
+    "payload": {
+     "fictional": true,
+     "supplierId": "demo-anatolia-steel",
+     "supplierName": "Anatolia Demo Steel (FICTIONAL)",
+     "installation": "DEMO-STEEL-01 (fictional, BF/BOF + EAF)",
+     "issueKey": "KAN-1",
+     "cnCode": "72085120",
+     "originCountry": "TR",
+     "actualEmissions": 0.5,
+     "unit": "tCO2e per tonne of good (specific embedded emissions, direct + indirect)",
+     "reportingPeriod": "2026",
+     "verifier": "Example Verification Body (FICTIONAL)",
+     "validFrom": "2026-01-01",
+     "validUntil": "2027-12-31"
+    },
+    "digest": "sha256:1a132bf22918933be56f7b1b36966a4e0b0d53d9e68f572bffeb6f28041ebad1",
+    "signature": "CHyxJ3hZ5uxNe+4nHrSzc+1UppOrH7Knz1NQQzS5ZWW9qIkWcnH/o3/zRZnqLowekqYJD8cN6BGv0yqPA1JmDQ=="
+   },
+   "chain": null,
+   "anchor": null,
+   "reported": {
+    "basis": "signed-evidence",
+    "evidenceStatus": "verified",
+    "evidenceCode": "VERIFIED",
+    "chainStatus": "empty",
+    "certificates": 51.43,
+    "costEur": 4233.31
+   }
+  },
+  {
+   "issueKey": "KAN-2",
+   "inputs": {
+    "supplier": "Anatolia Demo Steel (FICTIONAL)",
+    "cnCode": "72104900",
+    "originCountry": "TR",
+    "tonnes": 250,
+    "importYear": 2026,
+    "quarter": 3
+   },
+   "evidence": {
+    "format": "compass-evidence/v1",
+    "keyId": "demo-anatolia-steel-2026",
+    "payload": {
+     "fictional": true,
+     "supplierId": "demo-anatolia-steel",
+     "supplierName": "Anatolia Demo Steel (FICTIONAL)",
+     "installation": "DEMO-STEEL-01 (fictional, BF/BOF + EAF)",
+     "issueKey": "KAN-2",
+     "cnCode": "72104900",
+     "originCountry": "TR",
+     "actualEmissions": 1.72,
+     "unit": "tCO2e per tonne of good (specific embedded emissions, direct + indirect)",
+     "reportingPeriod": "2026",
+     "verifier": "Example Verification Body (FICTIONAL)",
+     "validFrom": "2026-01-01",
+     "validUntil": "2027-12-31"
+    },
+    "digest": "sha256:f7f6ee07db79180659883c9d28bd9b640e0fe5bd6c6e251e490c16597c2d593c",
+    "signature": "tgbPUQ8rTpON3XmuuaXChWNM/93hmpC+fkV/OAGjiOOuVUePNvX2PeAZBulVewEM7AaKubaRq2GjJvGJSSpgBQ=="
+   },
+   "chain": {
+    "version": 1,
+    "issueKey": "KAN-2",
+    "prunedHead": null,
+    "entries": [
+     {
+      "seq": 1,
+      "ts": "2026-12-05T12:06:28.928Z",
+      "actor": "demo-admin",
+      "action": "evidence-requested",
+      "issueKey": "KAN-2",
+      "payload": {
+       "supplier": "Anatolia Demo Steel (FICTIONAL)",
+       "dueDate": "2026-12-19",
+       "mode": "subtask",
+       "ref": "KAN-18"
+      },
+      "payloadHash": "088e8294bea775bb0d8fad78422a9f4eab4fd43406314b1bba2e86fe2f457136",
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5a905a18a9111820547c5aeff6204d41a308505e81340427d4bb1dd44de26934"
+     },
+     {
+      "seq": 2,
+      "ts": "2026-12-05T12:06:29.072Z",
+      "actor": "demo-admin",
+      "action": "evidence-attached",
+      "issueKey": "KAN-2",
+      "payload": {
+       "keyId": "demo-anatolia-steel-2026",
+       "digest": "sha256:f7f6ee07db79180659883c9d28bd9b640e0fe5bd6c6e251e490c16597c2d593c",
+       "source": "live-intake",
+       "filename": "anatolia-demo-steel-fictional.evidence.json",
+       "attachmentId": "10003"
+      },
+      "payloadHash": "7943833c3b8a1d9f96c6aa973dfc4123397aae9df4aecd96d41000f58fe66e2d",
+      "prevHash": "5a905a18a9111820547c5aeff6204d41a308505e81340427d4bb1dd44de26934",
+      "hash": "6910ecaced6da50afb6a97f4623af483d0777deaf93835cd356a2b1a2db38e3b"
+     }
+    ]
+   },
+   "anchor": {
+    "seq": 2,
+    "hash": "6910ecaced6da50afb6a97f4623af483d0777deaf93835cd356a2b1a2db38e3b"
+   },
+   "reported": {
+    "basis": "signed-evidence",
+    "evidenceStatus": "verified",
+    "evidenceCode": "VERIFIED",
+    "chainStatus": "intact",
+    "certificates": 66.57,
+    "costEur": 5479.94
+   }
+  },
+  {
+   "issueKey": "KAN-3",
+   "inputs": {
+    "supplier": "Anatolia Demo Steel (FICTIONAL)",
+    "cnCode": "72142000",
+    "originCountry": "TR",
+    "tonnes": 400,
+    "importYear": 2026,
+    "quarter": 3
+   },
+   "evidence": {
+    "format": "compass-evidence/v1",
+    "keyId": "demo-anatolia-steel-2026",
+    "payload": {
+     "fictional": true,
+     "supplierId": "demo-anatolia-steel",
+     "supplierName": "Anatolia Demo Steel (FICTIONAL)",
+     "installation": "DEMO-STEEL-01 (fictional, BF/BOF + EAF)",
+     "issueKey": "KAN-3",
+     "cnCode": "72142000",
+     "originCountry": "TR",
+     "actualEmissions": 1.45,
+     "unit": "tCO2e per tonne of good (specific embedded emissions, direct + indirect)",
+     "reportingPeriod": "2026",
+     "verifier": "Example Verification Body (FICTIONAL)",
+     "validFrom": "2026-01-01",
+     "validUntil": "2027-12-31"
+    },
+    "digest": "sha256:0e4d0f4a42477f805162fdf92f0aaae4371b280962b5d11b123c86ef7ae70c38",
+    "signature": "Jet2vcMRVkDzsbgPe+aLu39dcLWodrRfJ8Tp/qnHac9/xm/3y3sj5hnWDN/S5x9K6vOsNPtC9SXSK4CqZU0dBw=="
+   },
+   "chain": {
+    "version": 1,
+    "issueKey": "KAN-3",
+    "prunedHead": null,
+    "entries": [
+     {
+      "seq": 1,
+      "ts": "2026-12-05T12:06:28.926Z",
+      "actor": "demo-admin",
+      "action": "evidence-requested",
+      "issueKey": "KAN-3",
+      "payload": {
+       "supplier": "Anatolia Demo Steel (FICTIONAL)",
+       "dueDate": "2026-12-19",
+       "mode": "subtask",
+       "ref": "KAN-14"
+      },
+      "payloadHash": "f8000545aa4d07488e05c4fa6c0b5a0a5af7818c0062338b62e5c0e4781e6a91",
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e9e9bde97762453ec8552f908342d8b36df1cfe4bf87494f8b79eadffd0b1f56"
+     },
+     {
+      "seq": 2,
+      "ts": "2026-12-05T12:06:28.980Z",
+      "actor": "demo-admin",
+      "action": "evidence-attached",
+      "issueKey": "KAN-3",
+      "payload": {
+       "keyId": "demo-anatolia-steel-2026",
+       "digest": "sha256:0e4d0f4a42477f805162fdf92f0aaae4371b280962b5d11b123c86ef7ae70c38",
+       "source": "live-intake",
+       "filename": "anatolia-demo-steel-fictional.evidence.json",
+       "attachmentId": "10001"
+      },
+      "payloadHash": "837cf426b1d69fd8a8e4f78f444ecb6cc2cb0d477968f6c249d1002554ba6aba",
+      "prevHash": "e9e9bde97762453ec8552f908342d8b36df1cfe4bf87494f8b79eadffd0b1f56",
+      "hash": "018233cbce40286a8dcdbf60bfee769b0f445dd59d78f8c01eaf16686b83a299"
+     }
+    ]
+   },
+   "anchor": {
+    "seq": 2,
+    "hash": "018233cbce40286a8dcdbf60bfee769b0f445dd59d78f8c01eaf16686b83a299"
+   },
+   "reported": {
+    "basis": "signed-evidence",
+    "evidenceStatus": "verified",
+    "evidenceCode": "VERIFIED",
+    "chainStatus": "intact",
+    "certificates": 48.04,
+    "costEur": 3954.65
+   }
+  },
+  {
+   "issueKey": "KAN-4",
+   "inputs": {
+    "supplier": "Anatolia Demo Steel (FICTIONAL)",
+    "cnCode": "72071111",
+    "originCountry": "TR",
+    "tonnes": 300,
+    "importYear": 2026,
+    "quarter": 3
+   },
+   "evidence": {
+    "format": "compass-evidence/v1",
+    "keyId": "demo-anatolia-steel-2026",
+    "payload": {
+     "fictional": true,
+     "supplierId": "demo-anatolia-steel",
+     "supplierName": "Anatolia Demo Steel (FICTIONAL)",
+     "installation": "DEMO-STEEL-01 (fictional, BF/BOF + EAF)",
+     "issueKey": "KAN-4",
+     "cnCode": "72071111",
+     "originCountry": "TR",
+     "actualEmissions": 1.6,
+     "unit": "tCO2e per tonne of good (specific embedded emissions, direct + indirect)",
+     "reportingPeriod": "2026",
+     "verifier": "Example Verification Body (FICTIONAL)",
+     "validFrom": "2026-01-01",
+     "validUntil": "2027-12-31"
+    },
+    "digest": "sha256:3e449734b83425e017cb6e882d2cc39d01a4025138c9ca82bf3224c0fee72963",
+    "signature": "q6HExlRWV8jscdHCEJV3khpn68UYdjovHLgU4w1TlEfcY7KiB8c73Kts7n2sueRHFLTgygwpzKGhg8Q7W2sEDQ=="
+   },
+   "chain": {
+    "version": 1,
+    "issueKey": "KAN-4",
+    "prunedHead": null,
+    "entries": [
+     {
+      "seq": 1,
+      "ts": "2026-12-05T12:06:28.928Z",
+      "actor": "demo-admin",
+      "action": "evidence-requested",
+      "issueKey": "KAN-4",
+      "payload": {
+       "supplier": "Anatolia Demo Steel (FICTIONAL)",
+       "dueDate": "2026-12-19",
+       "mode": "subtask",
+       "ref": "KAN-17"
+      },
+      "payloadHash": "a0974899e2a66ea46f378f883740667e3a09ff46bf1f50644e2304b2a0820926",
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "75426de4fa527aa10240fbc2e53fb80ea5f33d7e080324f58063df733b737ee4"
+     },
+     {
+      "seq": 2,
+      "ts": "2026-12-05T12:06:29.177Z",
+      "actor": "demo-admin",
+      "action": "evidence-attached",
+      "issueKey": "KAN-4",
+      "payload": {
+       "keyId": "demo-anatolia-steel-2026",
+       "digest": "sha256:3e449734b83425e017cb6e882d2cc39d01a4025138c9ca82bf3224c0fee72963",
+       "source": "live-intake",
+       "filename": "anatolia-demo-steel-fictional.evidence.json",
+       "attachmentId": "10005"
+      },
+      "payloadHash": "48144e9070e63887e164a50459ed400c4188a61e62d25e9dd4dfbbaf855a9a0c",
+      "prevHash": "75426de4fa527aa10240fbc2e53fb80ea5f33d7e080324f58063df733b737ee4",
+      "hash": "0918c15adab122e422f3826934661df80defc3c3d2554eed4e9ac19b0c31562f"
+     }
+    ]
+   },
+   "anchor": {
+    "seq": 2,
+    "hash": "0918c15adab122e422f3826934661df80defc3c3d2554eed4e9ac19b0c31562f"
+   },
+   "reported": {
+    "basis": "signed-evidence",
+    "evidenceStatus": "verified",
+    "evidenceCode": "VERIFIED",
+    "chainStatus": "intact",
+    "certificates": 81.03,
+    "costEur": 6670.39
+   }
+  },
+  {
+   "issueKey": "KAN-5",
+   "inputs": {
+    "supplier": "Ege Demo Aluminium (FICTIONAL)",
+    "cnCode": "76011000",
+    "originCountry": "TR",
+    "tonnes": 120,
+    "importYear": 2026,
+    "quarter": 3
+   },
+   "evidence": {
+    "format": "compass-evidence/v1",
+    "keyId": "demo-ege-aluminium-2026",
+    "payload": {
+     "fictional": true,
+     "supplierId": "demo-ege-aluminium",
+     "supplierName": "Ege Demo Aluminium (FICTIONAL)",
+     "installation": "DEMO-ALU-01 (fictional smelter)",
+     "issueKey": "KAN-5",
+     "cnCode": "76011000",
+     "originCountry": "TR",
+     "actualEmissions": 1.2,
+     "unit": "tCO2e per tonne of good (specific embedded emissions, direct + indirect)",
+     "reportingPeriod": "2026",
+     "verifier": "Example Verification Body (FICTIONAL)",
+     "validFrom": "2026-01-01",
+     "validUntil": "2027-12-31"
+    },
+    "digest": "sha256:19e0833af6be35c947eb60f656dff7496a68e5a3ddaaa2ed3e14542b19526f85",
+    "signature": "ulXwdksroXFqSY2k0w4zNM3L544gPE5hOLAL5yFDWoMQr2v5UwgWXElmffrjNa3qUBKtoHbeLYsLlsDdkJ/xAw=="
+   },
+   "chain": null,
+   "anchor": null,
+   "reported": {
+    "basis": "signed-evidence",
+    "evidenceStatus": "verified",
+    "evidenceCode": "VERIFIED",
+    "chainStatus": "empty",
+    "certificates": 144,
+    "costEur": 11854.08
+   }
+  },
+  {
+   "issueKey": "KAN-6",
+   "inputs": {
+    "supplier": "Ege Demo Aluminium (FICTIONAL)",
+    "cnCode": "76061299",
+    "originCountry": "TR",
+    "tonnes": 80,
+    "importYear": 2026,
+    "quarter": 3
+   },
+   "evidence": {
+    "format": "compass-evidence/v1",
+    "keyId": "demo-ege-aluminium-2026",
+    "payload": {
+     "fictional": true,
+     "supplierId": "demo-ege-aluminium",
+     "supplierName": "Ege Demo Aluminium (FICTIONAL)",
+     "installation": "DEMO-ALU-01 (fictional smelter)",
+     "issueKey": "KAN-6",
+     "cnCode": "76061299",
+     "originCountry": "TR",
+     "actualEmissions": 0.9,
+     "unit": "tCO2e per tonne of good (specific embedded emissions, direct + indirect)",
+     "reportingPeriod": "2026",
+     "verifier": "Example Verification Body (FICTIONAL)",
+     "validFrom": "2026-01-01",
+     "validUntil": "2027-12-31"
+    },
+    "digest": "sha256:871f8b91ec69cf78d8201d2c679aed4807ce45504ba3d8325fd536514af466b1",
+    "signature": "sbZiC05Lm3btXH9gFIuJ63Y19vaS6hi0WWnPKAdRJ6/6gjmIMMiHNqxJ3rK8RHb4okpd9F64lKhPOXd41IwYBQ=="
+   },
+   "chain": {
+    "version": 1,
+    "issueKey": "KAN-6",
+    "prunedHead": null,
+    "entries": [
+     {
+      "seq": 1,
+      "ts": "2026-12-05T12:06:28.929Z",
+      "actor": "demo-admin",
+      "action": "evidence-requested",
+      "issueKey": "KAN-6",
+      "payload": {
+       "supplier": "Ege Demo Aluminium (FICTIONAL)",
+       "dueDate": "2026-12-19",
+       "mode": "subtask",
+       "ref": "KAN-19"
+      },
+      "payloadHash": "3b9f1ff614501b100e6d233a5c8b22ff283faa32fd5f4520b2dd9f7c225e6e5f",
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1979781d4e76a7b752417319eb6b4a3ad56af360d8b5191b481e28d687f5471b"
+     },
+     {
+      "seq": 2,
+      "ts": "2026-12-05T12:06:29.030Z",
+      "actor": "demo-admin",
+      "action": "evidence-attached",
+      "issueKey": "KAN-6",
+      "payload": {
+       "keyId": "demo-ege-aluminium-2026",
+       "digest": "sha256:871f8b91ec69cf78d8201d2c679aed4807ce45504ba3d8325fd536514af466b1",
+       "source": "live-intake",
+       "filename": "ege-demo-aluminium-fictional.evidence.json",
+       "attachmentId": "10002"
+      },
+      "payloadHash": "1d529f245c7249bd1334ed94a22f4135e1022e1f3f0c27461674bd52379f62de",
+      "prevHash": "1979781d4e76a7b752417319eb6b4a3ad56af360d8b5191b481e28d687f5471b",
+      "hash": "e83eba4c3ba8017ef805c2158a120a987053bbbc1bdf62f8485e0b66b43bf21c"
+     }
+    ]
+   },
+   "anchor": {
+    "seq": 2,
+    "hash": "e83eba4c3ba8017ef805c2158a120a987053bbbc1bdf62f8485e0b66b43bf21c"
+   },
+   "reported": {
+    "basis": "eu-default",
+    "evidenceStatus": "tampered",
+    "evidenceCode": "DIGEST_MISMATCH",
+    "chainStatus": "intact",
+    "certificates": 123,
+    "costEur": 10125.52
+   }
+  },
+  {
+   "issueKey": "KAN-7",
+   "inputs": {
+    "supplier": "Ege Demo Aluminium (FICTIONAL)",
+    "cnCode": "76011000",
+    "originCountry": "TR",
+    "tonnes": 200,
+    "importYear": 2026,
+    "quarter": 3
+   },
+   "evidence": {
+    "format": "compass-evidence/v1",
+    "keyId": "demo-ege-aluminium-2026",
+    "payload": {
+     "fictional": true,
+     "supplierId": "demo-ege-aluminium",
+     "supplierName": "Ege Demo Aluminium (FICTIONAL)",
+     "installation": "DEMO-ALU-01 (fictional smelter)",
+     "issueKey": "KAN-7",
+     "cnCode": "76011000",
+     "originCountry": "TR",
+     "actualEmissions": 1.25,
+     "unit": "tCO2e per tonne of good (specific embedded emissions, direct + indirect)",
+     "reportingPeriod": "2026",
+     "verifier": "Example Verification Body (FICTIONAL)",
+     "validFrom": "2026-01-01",
+     "validUntil": "2027-12-31"
+    },
+    "digest": "sha256:5fcd7dae2b0f03b494b2f84c3f8574c78fb1e8f140ecbb27350d253e2b589efe",
+    "signature": "hiqGhBqmefZA76ClOV7xny529U0xhrXRrec2QeS71N+tErtKpz+Jqrk5Tc2jD+n8GeE2aJSQr5t1VAhjNL/uDA=="
+   },
+   "chain": {
+    "version": 1,
+    "issueKey": "KAN-7",
+    "prunedHead": null,
+    "entries": [
+     {
+      "seq": 1,
+      "ts": "2026-12-05T12:06:28.926Z",
+      "actor": "demo-admin",
+      "action": "evidence-requested",
+      "issueKey": "KAN-7",
+      "payload": {
+       "supplier": "Ege Demo Aluminium (FICTIONAL)",
+       "dueDate": "2026-12-19",
+       "mode": "subtask",
+       "ref": "KAN-15"
+      },
+      "payloadHash": "efadd50472165ebc881d62d6ded36a66b86792c9058b54b31d7f524f6b82e281",
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d829468c9852cf8d6a05a5c7e4e56683ec132f325f174f67c08080d42cfde04d"
+     },
+     {
+      "seq": 2,
+      "ts": "2026-12-05T12:06:29.234Z",
+      "actor": "demo-admin",
+      "action": "evidence-attached",
+      "issueKey": "KAN-7",
+      "payload": {
+       "keyId": "demo-ege-aluminium-2026",
+       "digest": "sha256:5fcd7dae2b0f03b494b2f84c3f8574c78fb1e8f140ecbb27350d253e2b589efe",
+       "source": "live-intake",
+       "filename": "ege-demo-aluminium-fictional.evidence.json",
+       "attachmentId": "10006"
+      },
+      "payloadHash": "810a5acdfdeab02af0338add190e28523fd94fc5aecb705eaee37537e1a776e1",
+      "prevHash": "d829468c9852cf8d6a05a5c7e4e56683ec132f325f174f67c08080d42cfde04d",
+      "hash": "eb33bc54a6f46826af6616d35ea9cfd6454de4dc8e2bae9ae26b27e0a4abaaec"
+     }
+    ]
+   },
+   "anchor": {
+    "seq": 2,
+    "hash": "eb33bc54a6f46826af6616d35ea9cfd6454de4dc8e2bae9ae26b27e0a4abaaec"
+   },
+   "reported": {
+    "basis": "signed-evidence",
+    "evidenceStatus": "verified",
+    "evidenceCode": "VERIFIED",
+    "chainStatus": "intact",
+    "certificates": 250,
+    "costEur": 20580
+   }
+  },
+  {
+   "issueKey": "KAN-8",
+   "inputs": {
+    "supplier": "Marmara Demo Cement (FICTIONAL)",
+    "cnCode": "25232900",
+    "originCountry": "TR",
+    "tonnes": 400,
+    "importYear": 2026,
+    "quarter": 3
+   },
+   "evidence": {
+    "format": "compass-evidence/v1",
+    "keyId": "demo-marmara-cement-2026",
+    "payload": {
+     "fictional": true,
+     "supplierId": "demo-marmara-cement",
+     "supplierName": "Marmara Demo Cement (FICTIONAL)",
+     "installation": "DEMO-CEM-01 (fictional kiln)",
+     "issueKey": "KAN-8",
+     "cnCode": "25232900",
+     "originCountry": "TR",
+     "actualEmissions": 0.79,
+     "unit": "tCO2e per tonne of good (specific embedded emissions, direct + indirect)",
+     "reportingPeriod": "2026",
+     "verifier": "Example Verification Body (FICTIONAL)",
+     "validFrom": "2026-01-01",
+     "validUntil": "2027-12-31"
+    },
+    "digest": "sha256:91bb51e1debc29f94ef7e59fac2e2c92c4a8773c59cc2245811d8c5cdd653cc3",
+    "signature": "zRaD2zQEY0XHo02qC07CnMob9fMaIoxhCyFER5cnHdWD4qiwPZaT/8sphfX/OkRgNajLfjuxwRpqirorN8sODg=="
+   },
+   "chain": {
+    "version": 1,
+    "issueKey": "KAN-8",
+    "prunedHead": null,
+    "entries": [
+     {
+      "seq": 1,
+      "ts": "2026-12-05T12:06:28.928Z",
+      "actor": "demo-admin",
+      "action": "evidence-requested",
+      "issueKey": "KAN-8",
+      "payload": {
+       "supplier": "Marmara Demo Cement (FICTIONAL)",
+       "dueDate": "2026-12-19",
+       "mode": "subtask",
+       "ref": "KAN-16"
+      },
+      "payloadHash": "d7572a5b6b601a1f54ee85d9060e750b31460d5904641d27d7b2a419ee82b20a",
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "3776b7b05d5d817b2009e92c0fd677882cb6e9e629420fd39790b3ca92ea6b71"
+     },
+     {
+      "seq": 2,
+      "ts": "2026-12-05T12:06:29.128Z",
+      "actor": "demo-admin",
+      "action": "evidence-attached",
+      "issueKey": "KAN-8",
+      "payload": {
+       "keyId": "demo-marmara-cement-2026",
+       "digest": "sha256:91bb51e1debc29f94ef7e59fac2e2c92c4a8773c59cc2245811d8c5cdd653cc3",
+       "source": "live-intake",
+       "filename": "marmara-demo-cement-fictional.evidence.json",
+       "attachmentId": "10004"
+      },
+      "payloadHash": "243b7fb4816c650bd1a61b7f56c1ca9a26ac5e110caa69c9f6cc04704e6cac8c",
+      "prevHash": "3776b7b05d5d817b2009e92c0fd677882cb6e9e629420fd39790b3ca92ea6b71",
+      "hash": "1830dc41c6ea22950ca58c086730228502f6c21354a2db606c325982ce4060ae"
+     }
+    ]
+   },
+   "anchor": {
+    "seq": 2,
+    "hash": "1830dc41c6ea22950ca58c086730228502f6c21354a2db606c325982ce4060ae"
+   },
+   "reported": {
+    "basis": "signed-evidence",
+    "evidenceStatus": "verified",
+    "evidenceCode": "VERIFIED",
+    "chainStatus": "intact",
+    "certificates": 56.26,
+    "costEur": 4631.32
+   }
+  },
+  {
+   "issueKey": "KAN-9",
+   "inputs": {
+    "supplier": "Marmara Demo Cement (FICTIONAL)",
+    "cnCode": "25232900",
+    "originCountry": "TR",
+    "tonnes": 650,
+    "importYear": 2026,
+    "quarter": 3
+   },
+   "evidence": null,
+   "chain": {
+    "version": 1,
+    "issueKey": "KAN-9",
+    "prunedHead": null,
+    "entries": [
+     {
+      "seq": 1,
+      "ts": "2026-12-05T12:06:28.925Z",
+      "actor": "demo-admin",
+      "action": "evidence-requested",
+      "issueKey": "KAN-9",
+      "payload": {
+       "supplier": "Marmara Demo Cement (FICTIONAL)",
+       "dueDate": "2026-12-19",
+       "mode": "subtask",
+       "ref": "KAN-13"
+      },
+      "payloadHash": "5ea6d34a79ad0d1f2de40db0a2364700052d833dec014c1c7692acc9e516cb6c",
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1ab4253903fee95173cea0b232d6e8d6ae7ce0f7be82cd4bfed8388003012c45"
+     }
+    ]
+   },
+   "anchor": {
+    "seq": 1,
+    "hash": "1ab4253903fee95173cea0b232d6e8d6ae7ce0f7be82cd4bfed8388003012c45"
+   },
+   "reported": {
+    "basis": "eu-default",
+    "evidenceStatus": "unsigned",
+    "evidenceCode": "EVIDENCE_MISSING",
+    "chainStatus": "intact",
+    "certificates": 607.52,
+    "costEur": 50011.25
+   }
+  },
+  {
+   "issueKey": "KAN-10",
+   "inputs": {
+    "supplier": "Anatolia Demo Steel (FICTIONAL)",
+    "cnCode": "72085120",
+    "originCountry": "TR",
+    "tonnes": 180,
+    "importYear": 2026,
+    "quarter": 3
+   },
+   "evidence": {
+    "format": "compass-evidence/v1",
+    "keyId": "demo-anatolia-steel-2026",
+    "payload": {
+     "fictional": true,
+     "supplierId": "demo-anatolia-steel",
+     "supplierName": "Anatolia Demo Steel (FICTIONAL)",
+     "installation": "DEMO-STEEL-01 (fictional, BF/BOF + EAF)",
+     "issueKey": "KAN-10",
+     "cnCode": "72085120",
+     "originCountry": "TR",
+     "actualEmissions": 1.85,
+     "unit": "tCO2e per tonne of good (specific embedded emissions, direct + indirect)",
+     "reportingPeriod": "2026",
+     "verifier": "Example Verification Body (FICTIONAL)",
+     "validFrom": "2026-01-01",
+     "validUntil": "2027-12-31"
+    },
+    "digest": "sha256:f1c47cccfdf7a76b5c23f4d4826ce2ca300fa5c971d187ac0ed17a9b761e2051",
+    "signature": "f8ydCoAofdIuPvcs8JFm2pBz9CQJgw5neu8zpxKFNpQH5VWCnfWgV/ePwmnFiok6A48fSF12ZB9GGavjZ9saDQ=="
+   },
+   "chain": null,
+   "anchor": null,
+   "reported": {
+    "basis": "signed-evidence",
+    "evidenceStatus": "verified",
+    "evidenceCode": "VERIFIED",
+    "chainStatus": "empty",
+    "certificates": 92.57,
+    "costEur": 7619.95
+   }
+  },
+  {
+   "issueKey": "KAN-11",
+   "inputs": {
+    "supplier": "Cerrado Demo Coffee (FICTIONAL)",
+    "cnCode": "09011100",
+    "originCountry": "Brazil",
+    "tonnes": 20
+   },
+   "evidence": null,
+   "chain": null,
+   "anchor": null,
+   "reported": {
+    "basis": "eu-default",
+    "evidenceStatus": "unsigned",
+    "evidenceCode": "EVIDENCE_MISSING",
+    "chainStatus": "empty",
+    "certificates": null,
+    "costEur": null
+   }
+  }
+ ],
+ "reportedTotalEur": 125160.41,
+ "packDigest": "sha256:235ea95cb794d30c7c4403cb363bc7749b0670cfd44984adc487f91849bd1aac"
+}

@@ -1,0 +1,205 @@
+{
+  "source": "Commission Implementing Regulation (EU) 2026/1740 of 20 July 2026 correcting Implementing Regulation (EU) 2025/2621 as regards Annexes I and IV, OJ L 2026/1740, 31.7.2026, Annex I",
+  "url": "https://eur-lex.europa.eu/eli/reg_impl/2026/1740/oj",
+  "licence": "EUR-Lex content reuse authorised with acknowledgement of the source (Commission Decision 2011/833/EU); OJ text is the authentic version.",
+  "retrieved": "2026-12-03",
+  "note": "raw = verbatim cells [CN code, direct, indirect, total, route] as printed (comma decimals, \"–\"/N/A kept); line = line in the saved page text",
+  "markupText": [
+    "For goods in the cement, iron and steel, aluminium and hydrogen sectors, the mark-up shall be 10 % for the year 2026, 20 % for the year 2027 and 30 % for the year 2028 and onwards.",
+    "For goods in the fertiliser sector, the mark-up shall be 1 % for the year 2026 and onwards."
+  ],
+  "rows": [
+    {
+      "country": "Türkiye",
+      "cn": "7208",
+      "line": 268944,
+      "raw": [
+        "7208",
+        "2,428",
+        "N/A",
+        "2,428",
+        "(C)"
+      ],
+      "direct": 2.428,
+      "indirect": null,
+      "total": 2.428,
+      "route": "C"
+    },
+    {
+      "country": "Türkiye",
+      "cn": "31021019",
+      "line": 266919,
+      "raw": [
+        "3102 10 19",
+        "1,440",
+        "0,080",
+        "1,510",
+        ""
+      ],
+      "direct": 1.44,
+      "indirect": 0.08,
+      "total": 1.51,
+      "route": null
+    },
+    {
+      "country": "Türkiye",
+      "cn": "25232900",
+      "line": 266619,
+      "raw": [
+        "2523 29 00",
+        "-",
+        "-",
+        "-",
+        ""
+      ],
+      "direct": null,
+      "indirect": null,
+      "total": null,
+      "route": null
+    },
+    {
+      "country": "Türkiye",
+      "cn": "7601",
+      "line": 267494,
+      "raw": [
+        "7601",
+        "1,700",
+        "N/A",
+        "1,700",
+        "(K)"
+      ],
+      "direct": 1.7,
+      "indirect": null,
+      "total": 1.7,
+      "route": "K"
+    },
+    {
+      "country": "China",
+      "cn": "7208",
+      "line": 70729,
+      "raw": [
+        "7208",
+        "3,187",
+        "N/A",
+        "3,187",
+        "(C)"
+      ],
+      "direct": 3.187,
+      "indirect": null,
+      "total": 3.187,
+      "route": "C"
+    },
+    {
+      "country": "China",
+      "cn": "7601",
+      "line": 69279,
+      "raw": [
+        "7601",
+        "3,000",
+        "N/A",
+        "3,000",
+        "(K)"
+      ],
+      "direct": 3,
+      "indirect": null,
+      "total": 3,
+      "route": "K"
+    },
+    {
+      "country": "India",
+      "cn": "7208",
+      "line": 102939,
+      "raw": [
+        "7208",
+        "4,280",
+        "N/A",
+        "4,280",
+        "(C)"
+      ],
+      "direct": 4.28,
+      "indirect": null,
+      "total": 4.28,
+      "route": "C"
+    },
+    {
+      "country": "India",
+      "cn": "7606",
+      "line": 101689,
+      "raw": [
+        "7606",
+        "4,126",
+        "N/A",
+        "4,126",
+        "(K)"
+      ],
+      "direct": 4.126,
+      "indirect": null,
+      "total": 4.126,
+      "route": "K"
+    },
+    {
+      "country": "Ukraine",
+      "cn": "7208",
+      "line": 278109,
+      "raw": [
+        "7208",
+        "2,483",
+        "N/A",
+        "2,483",
+        "(C)"
+      ],
+      "direct": 2.483,
+      "indirect": null,
+      "total": 2.483,
+      "route": "C"
+    },
+    {
+      "country": "Other Countries and Territories",
+      "cn": "7208",
+      "line": 322889,
+      "raw": [
+        "7208",
+        "4,049",
+        "N/A",
+        "4,049",
+        "(C)"
+      ],
+      "direct": 4.049,
+      "indirect": null,
+      "total": 4.049,
+      "route": "C"
+    },
+    {
+      "country": "Other Countries and Territories",
+      "cn": "25232900",
+      "line": 320564,
+      "raw": [
+        "2523 29 00",
+        "1,360",
+        "0,080",
+        "1,440",
+        ""
+      ],
+      "direct": 1.36,
+      "indirect": 0.08,
+      "total": 1.44,
+      "route": null
+    },
+    {
+      "country": "Other Countries and Territories",
+      "cn": "28041000",
+      "line": 322064,
+      "raw": [
+        "2804 10 00",
+        "17,740",
+        "N/A",
+        "17,740",
+        ""
+      ],
+      "direct": 17.74,
+      "indirect": null,
+      "total": 17.74,
+      "route": null
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+Offline manifest schema check, 5 Dec 2026 (forge login unavailable, so 'forge lint' could not run).
+Validator: @forge/manifest 13.9.1 bundled with @forge/cli 16.0.0, validate(false, manifest.yml)
+[
+ {
+  "message": "app should NOT have additional property 'rovo'",
+  "reference": "valid-document-required",
+  "level": "error",
+  "line": 36,
+  "column": 64
+ }
+]
+The one error (app.rovo) is the same as before this change and is accepted by the online 'forge lint' of CLI 16.0.0 (docs/evidence/forge-deploy-development-2026-12-05.txt). No new errors from the two new actions or the new project page.

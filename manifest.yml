@@ -1,0 +1,467 @@
+modules:
+  jira:issuePanel:
+    - key: compass-cbam-panel
+      resource: main
+      resolver:
+        function: panel-resolver
+      render: native
+      title: CBAMVault
+      icon: resource:icons;compass.svg
+
+  jira:projectPage:
+    - key: compass-cbam-quarter-report
+      resource: report
+      resolver:
+        function: panel-resolver
+      title: CBAM quarter report
+      icon: resource:icons;compass.svg
+    - key: compass-cbam-bill-tracker
+      resource: portfolio
+      resolver:
+        function: panel-resolver
+      title: CBAM bill tracker
+      icon: resource:icons;compass.svg
+
+  rovo:agent:
+    - key: compass-trade-compliance-agent
+      name: CBAMVault Trade Compliance
+      description: Estimates EU CBAM certificate costs and checks EUDR deforestation
+        exposure for suppliers, then records the result on the Jira issue.
+      icon: resource:icons;compass.svg
+      prompt: resource:agent-prompt;prompt.md
+      conversationStarters:
+        - Cut our CBAM bill
+        - Check the supplier on this issue for CBAM and EUDR risk
+        - CBAM cost of 100 t hot-rolled steel from Türkiye in 2026 vs 2028?
+        - Is coffee from Brazil in EUDR scope, and when does it apply to us?
+        - Post a CBAM and EUDR risk card on this issue
+        - CBAM exposure per supplier for project = TRADE
+      actions:
+        - check-supplier-risk
+        - estimate-cbam-cost
+        - check-eudr
+        - lookup-cbam-default-value
+        - post-supplier-risk-comment
+        - verify-supplier-evidence
+        - verify-audit-chain
+        - check-suppliers-by-jql
+        - plan-exposure-reduction
+        - request-evidence-bulk
+      skills:
+        - cbam-eudr-supplier-check
+      followUpPrompt: Suggest the single most useful next step for the user (for
+        example, request signed emissions evidence from the supplier, or post the risk
+        card on the issue).
+
+  rovo:skill:
+    - key: cbam-eudr-supplier-check
+      source:
+        dir: skills/cbam-eudr-supplier-check
+      dependencies:
+        tools:
+          - check-supplier-risk
+          - estimate-cbam-cost
+          - check-eudr
+          - lookup-cbam-default-value
+          - post-supplier-risk-comment
+          - verify-supplier-evidence
+          - verify-audit-chain
+          - check-suppliers-by-jql
+          - plan-exposure-reduction
+          - request-evidence-bulk
+
+  rovo:mcp:
+    - key: compass-trade-mcp
+      name: CBAMVault Tools
+      tools:
+        - check-supplier-risk
+        - estimate-cbam-cost
+        - check-eudr
+        - lookup-cbam-default-value
+        - post-supplier-risk-comment
+        - verify-supplier-evidence
+        - verify-audit-chain
+        - check-suppliers-by-jql
+        - plan-exposure-reduction
+        - request-evidence-bulk
+
+  action:
+    - key: check-supplier-risk
+      name: Check supplier CBAM and EUDR risk
+      function: supplier-risk-fn
+      actionVerb: GET
+      description: Combined deterministic check for a supplier or shipment - EU CBAM
+        certificate cost estimate plus EUDR scope, country risk and deadline.
+        Missing inputs are read from the Jira issue when issueKey is given.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: false
+          description: Issue to read inputs from, e.g. TRADE-12. Optional when all
+            shipment inputs are given.
+        supplier:
+          title: Supplier name
+          type: string
+          required: false
+          description: Supplier or installation name, used only as a label.
+        cnCode:
+          title: CN / GTIP code
+          type: string
+          required: false
+          description: Combined Nomenclature, TARIC or Turkish GTIP code with 4 to 10
+            digits, e.g. 7208 51 20.
+        originCountry:
+          title: Country of origin
+          type: string
+          required: false
+          description: Country of origin as a name or ISO-2 code, e.g. Türkiye or TR.
+        tonnes:
+          title: Mass in tonnes
+          type: number
+          required: false
+          description: Net mass of the goods in tonnes.
+        importYear:
+          title: Import year
+          type: integer
+          required: false
+          description: Year of import, 2026 or later. Defaults to 2026.
+        quarter:
+          title: Quarter
+          type: integer
+          required: false
+          description: Quarter 1-4 of import, used for the official 2026 quarterly
+            certificate price.
+        actualEmissions:
+          title: Self-declared emissions (unsigned)
+          type: number
+          required: false
+          description: Self-declared specific embedded emissions in tCO2e per tonne
+            (unsigned). Signed supplier evidence on the issue wins, and the value
+            is ignored once the project has a registered supplier key.
+        annualTonnes:
+          title: Annual CBAM tonnage
+          type: number
+          required: false
+          description: Importer's cumulative CBAM goods mass for the year, for the 50 t de
+            minimis test.
+        operatorSize:
+          title: Operator size
+          type: string
+          required: false
+          description: EUDR operator size, one of large, medium, small, micro. Defaults to
+            large.
+
+    - key: estimate-cbam-cost
+      name: Estimate CBAM certificate cost
+      function: cbam-fn
+      actionVerb: GET
+      description: Deterministic EU CBAM certificate cost for a CN code, origin and
+        mass - official default values with mark-up, free allocation adjustment,
+        official price, 50 t de minimis test and 2026-2030 trajectory.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: false
+          description: Issue to read missing inputs from.
+        cnCode:
+          title: CN / GTIP code
+          type: string
+          required: false
+          description: CN, TARIC or GTIP code with 4 to 10 digits.
+        originCountry:
+          title: Country of origin
+          type: string
+          required: false
+          description: Country name or ISO-2 code.
+        tonnes:
+          title: Mass in tonnes
+          type: number
+          required: false
+          description: Net mass in tonnes.
+        importYear:
+          title: Import year
+          type: integer
+          required: false
+          description: Year of import (2026 or later).
+        quarter:
+          title: Quarter
+          type: integer
+          required: false
+          description: Quarter 1-4 for 2026 quarterly pricing.
+        actualEmissions:
+          title: Self-declared emissions (unsigned)
+          type: number
+          required: false
+          description: Self-declared specific embedded emissions, tCO2e per tonne (unsigned; signed evidence wins).
+        annualTonnes:
+          title: Annual CBAM tonnage
+          type: number
+          required: false
+          description: Importer's annual cumulative CBAM tonnage for the de minimis test.
+        carbonPricePaid:
+          title: Carbon price paid
+          type: number
+          required: false
+          description: Carbon price paid in origin, EUR per tCO2e.
+
+    - key: check-eudr
+      name: Check EUDR scope and country risk
+      function: eudr-fn
+      actionVerb: GET
+      description: Checks if a CN/HS code is in EU Deforestation Regulation scope
+        (Annex I of Reg. 2023/1115), the origin country's official risk
+        category, the application date and the due diligence level.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: false
+          description: Issue to read missing inputs from.
+        cnCode:
+          title: CN / HS code
+          type: string
+          required: false
+          description: CN or HS code with at least 4 digits.
+        originCountry:
+          title: Country of origin
+          type: string
+          required: false
+          description: Country name or ISO-2 code.
+        operatorSize:
+          title: Operator size
+          type: string
+          required: false
+          description: One of large, medium, small, micro.
+
+    - key: lookup-cbam-default-value
+      name: Look up CBAM default value
+      function: default-value-fn
+      actionVerb: GET
+      description: Returns the official CBAM default embedded emissions (direct,
+        indirect, total, production route) for a CN code and country of origin,
+        with the regulation's fallback rule.
+      inputs:
+        cnCode:
+          title: CN / GTIP code
+          type: string
+          required: true
+          description: CN, TARIC or GTIP code with 4 to 10 digits.
+        originCountry:
+          title: Country of origin
+          type: string
+          required: true
+          description: Country name or ISO-2 code.
+
+    - key: post-supplier-risk-comment
+      name: Post supplier risk card to Jira issue
+      function: comment-fn
+      actionVerb: CREATE
+      description: Runs the combined CBAM and EUDR check and posts it as a structured
+        comment (risk panel, calculation table, notes, sources) on the Jira
+        issue.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: Issue to comment on, e.g. TRADE-12.
+        supplier:
+          title: Supplier name
+          type: string
+          required: false
+          description: Supplier label.
+        cnCode:
+          title: CN / GTIP code
+          type: string
+          required: false
+          description: CN code; read from the issue if omitted.
+        originCountry:
+          title: Country of origin
+          type: string
+          required: false
+          description: Country; read from the issue if omitted.
+        tonnes:
+          title: Mass in tonnes
+          type: number
+          required: false
+          description: Mass; read from the issue if omitted.
+        importYear:
+          title: Import year
+          type: integer
+          required: false
+          description: Year of import.
+        quarter:
+          title: Quarter
+          type: integer
+          required: false
+          description: Quarter 1-4.
+        actualEmissions:
+          title: Self-declared emissions (unsigned)
+          type: number
+          required: false
+          description: Self-declared tCO2e per tonne (unsigned; signed evidence wins).
+        annualTonnes:
+          title: Annual CBAM tonnage
+          type: number
+          required: false
+          description: Annual cumulative tonnage for de minimis.
+        operatorSize:
+          title: Operator size
+          type: string
+          required: false
+          description: EUDR operator size.
+
+    - key: verify-supplier-evidence
+      name: Verify signed supplier evidence
+      function: evidence-fn
+      actionVerb: GET
+      description: Verifies Ed25519-signed supplier evidence on a Jira issue (SHA-256
+        digest, registered supplier key, validity dates, CN and origin binding)
+        and says whether actual emissions or EU defaults are used, and why.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: Issue that holds the supplier evidence, e.g. TRADE-12.
+
+    - key: verify-audit-chain
+      name: Verify CBAMVault audit chain
+      function: audit-fn
+      actionVerb: GET
+      description: Verifies the hash-chained audit trail of CBAMVault calculations and
+        comments on a Jira issue and reports whether any entry was edited, removed
+        or recomputed.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: Issue whose audit chain to verify, e.g. TRADE-12.
+
+    - key: check-suppliers-by-jql
+      name: Check suppliers by JQL
+      function: bulk-fn
+      actionVerb: GET
+      description: Runs the deterministic CBAM and EUDR check on every Jira issue
+        matched by a JQL filter (up to 25) and returns a per-supplier exposure
+        table - issues, tonnes, CBAM cost in EUR, EUR per tonne, EUDR issues,
+        worst risk and emissions basis. Read-only.
+      inputs:
+        jql:
+          title: JQL filter
+          type: string
+          required: true
+          description: JQL that selects the supplier or purchase issues, e.g. project =
+            TRADE AND statusCategory != Done.
+        maxIssues:
+          title: Maximum issues
+          type: integer
+          required: false
+          description: How many issues to check, 1 to 25. Defaults to 25.
+
+    - key: plan-exposure-reduction
+      name: Plan CBAM bill reduction
+      function: plan-fn
+      actionVerb: GET
+      description: Read-only plan to cut the CBAM bill of up to 25 shipments matched by
+        JQL - bill now, bill at EU defaults, saved by verified signed evidence, mark-up
+        still paid for missing data, suppliers to ask, and rejected evidence codes.
+      inputs:
+        jql:
+          title: JQL filter
+          type: string
+          required: true
+          description: JQL that selects the shipment issues, e.g. project = TRADE.
+
+    - key: request-evidence-bulk
+      name: Request signed evidence from suppliers in bulk
+      function: bulk-request-fn
+      actionVerb: CREATE
+      description: Creates an evidence-request sub-task (due date, signing instructions,
+        audit entry) for each shipment matched by JQL that has no verified signed
+        evidence and no open request, at most 10 per call. Run the plan and confirm first.
+      inputs:
+        jql:
+          title: JQL filter
+          type: string
+          required: true
+          description: Same JQL as the plan, e.g. project = TRADE.
+        dueDate:
+          title: Due date
+          type: string
+          required: false
+          description: YYYY-MM-DD, today or later. Defaults to today + 14 days.
+        maxRequests:
+          title: Maximum requests
+          type: integer
+          required: false
+          description: 1 to 10. Defaults to 10.
+        confirmed:
+          title: User confirmed
+          type: boolean
+          required: true
+          description: true only after the user agreed to the plan. Without it nothing is created.
+
+  function:
+    - key: panel-resolver
+      handler: index.panelResolver
+    - key: supplier-risk-fn
+      handler: index.supplierRiskAction
+    - key: cbam-fn
+      handler: index.estimateCbamAction
+    - key: eudr-fn
+      handler: index.checkEudrAction
+    - key: default-value-fn
+      handler: index.lookupDefaultAction
+    - key: comment-fn
+      handler: index.postCommentAction
+    - key: evidence-fn
+      handler: index.verifySupplierEvidenceAction
+    - key: audit-fn
+      handler: index.verifyAuditChainAction
+    - key: bulk-fn
+      handler: index.checkSuppliersByJqlAction
+    - key: plan-fn
+      handler: index.planExposureReductionAction
+    - key: bulk-request-fn
+      handler: index.requestEvidenceBulkAction
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: report
+    path: static/report
+  - key: portfolio
+    path: static/portfolio
+  - key: icons
+    path: static/icons
+  - key: agent-prompt
+    path: static/agent
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+
+app:
+  # Required for apps with rovo:skill / rovo:mcp modules. tag <= 8 chars (prefixed to skill names), description <= 100
+  # chars, keywords <= 50 chars combined. Accepted by `forge lint` (CLI 16.0.0) on 4 Dec 2026.
+  rovo:
+    tag: cbvault
+    description: EU CBAM certificate cost and EUDR supplier risk checks with signed evidence for Jira issues.
+    keywords:
+      - cbam
+      - eudr
+      - carbon
+      - deforestation
+      - supplier
+      - compliance
+  id: ari:cloud:ecosystem::app/3f30bfc3-bc34-428f-a7fb-f723a1ccb3e1
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64

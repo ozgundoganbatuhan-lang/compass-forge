@@ -1,0 +1,179 @@
+1
+00:00:00,000 --> 00:00:04,406
+Someone lowered a supplier's
+carbon number after it was signed.
+
+2
+00:00:04,406 --> 00:00:09,580
+CBAMVault refuses it on the Jira
+issue and goes back to EU default values.
+
+3
+00:00:09,580 --> 00:00:16,993
+And an auditor who never logs into our Jira catches
+the same edit, offline, with our open-source verifier.
+
+4
+00:00:16,993 --> 00:00:20,000
+Every number in this
+app can be re-checked.
+
+5
+00:00:20,000 --> 00:00:27,145
+Since January 2026, EU importers pay CBAM
+certificates for the carbon in steel, aluminium and cement.
+
+6
+00:00:27,145 --> 00:00:32,521
+A fictional purchase line: a hundred
+tonnes of hot-rolled coil from Türkiye.
+
+7
+00:00:32,521 --> 00:00:38,463
+Default emissions plus the mark-up, minus
+free allocation, times the official price:
+
+8
+00:00:38,463 --> 00:00:42,000
+10,990 euros, every line
+linked to the regulation.
+
+9
+00:00:42,000 --> 00:00:49,943
+A default value is the price of missing
+data, so the supplier sends its own number.
+
+10
+00:00:49,943 --> 00:01:01,043
+On the carbon passport page it creates a signing key in
+the browser, enters 1.85 tonnes of CO2 per tonne, and signs.
+
+11
+00:01:01,043 --> 00:01:02,000
+No
+server.
+
+12
+00:01:02,000 --> 00:01:07,886
+The importer registers the
+supplier's key once and attaches the file.
+
+13
+00:01:07,886 --> 00:01:15,991
+Key, digest, signature, dates, CN code and
+origin check out, and the bill drops to 4,233 euros.
+
+14
+00:01:15,991 --> 00:01:20,000
+Every step goes into a
+hash chain on the issue.
+
+15
+00:01:20,000 --> 00:01:25,996
+Now the whole portfolio. This
+take runs our local harness:
+
+16
+00:01:25,996 --> 00:01:31,992
+the real app code, an
+in-memory Jira, fictional suppliers.
+
+17
+00:01:31,992 --> 00:01:35,818
+We tell the agent:
+cut our CBAM bill.
+
+18
+00:01:35,818 --> 00:01:46,983
+It plans: 242,100 euros now, 35,500 of it mark-up paid
+only because data is missing, seven shipments to ask.
+
+19
+00:01:46,983 --> 00:01:50,705
+We say yes: seven
+evidence requests.
+
+20
+00:01:50,705 --> 00:02:00,836
+Live intake on. A supplier's passport verifies,
+and the bill drops by exactly the engine's figure.
+
+21
+00:02:00,836 --> 00:02:04,868
+The next file was
+edited after signing:
+
+22
+00:02:04,868 --> 00:02:09,417
+rejected in red, and
+the bill does not move.
+
+23
+00:02:09,417 --> 00:02:15,000
+The others arrive, and the
+bill ends at 125,160 euros.
+
+24
+00:02:15,000 --> 00:02:19,206
+At quarter end, the report
+leaves Jira as an audit pack:
+
+25
+00:02:19,206 --> 00:02:24,388
+the signed files, the hash chains,
+the supplier keys and the figures.
+
+26
+00:02:24,388 --> 00:02:28,219
+A customs broker opens it
+in our verifier, offline.
+
+27
+00:02:28,219 --> 00:02:31,974
+Signatures, chains and
+the CBAM engine are re-run:
+
+28
+00:02:31,974 --> 00:02:42,715
+all eleven shipments match. In the edited copy, one shipment's
+signature fails, its cost goes back to 10,990, and the total is 6,756 euros off.
+
+29
+00:02:42,715 --> 00:02:50,000
+The one thing to check by hand is the key
+fingerprint, which the supplier publishes as a QR code.
+
+30
+00:02:50,000 --> 00:03:00,000
+CBAMVault for Jira. The bill drops only when a
+signature verifies, and every number can be re-checked.
+
+31
+00:03:00,000 --> 00:03:03,386
+The same checks
+cover deforestation:
+
+32
+00:03:03,386 --> 00:03:09,875
+coffee from Brazil is in scope,
+standard risk, from 30 December 2026.
+
+33
+00:03:09,875 --> 00:03:18,150
+Ten deterministic tools serve the Rovo
+agent, a Rovo skill and the Atlassian MCP server;
+
+34
+00:03:18,150 --> 00:03:22,382
+seventy-nine tests and
+two browser tests pass.
+
+35
+00:03:22,382 --> 00:03:26,520
+The agent has not yet
+run live in Rovo chat;
+
+36
+00:03:26,520 --> 00:03:30,000
+that is next, on
+the Forge demo site.

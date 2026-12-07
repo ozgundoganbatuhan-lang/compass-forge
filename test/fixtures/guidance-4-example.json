@@ -1,0 +1,23 @@
+{
+  "source": "European Commission, DG TAXUD, Guidance Document 4: CBAM calculation of the free allocation adjustment to the number of CBAM certificates to be surrendered, Brussels, 14 August 2026",
+  "url": "https://taxation-customs.ec.europa.eu/document/download/3aa2c730-4f1b-4524-8f71-d9cfe4880ac7_en?filename=Guidance%20No.%204%20-%20CBAM%20calculation%20of%20the%20free%20allocation%20adjustment%20to%20the%20number%20of%20CBAM%20certificates%20to%20be%20surrendered.pdf",
+  "listedOn": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en",
+  "retrieved": "2026-12-05",
+  "note": "Figures transcribed from the PDF (pages 13, 19, 21). Comma decimals converted to points. Nothing computed here.",
+  "table_2_1_cbam_factor": { "2026": 0.975, "2027": 0.95, "2028": 0.9, "2029": 0.775, "2030": 0.515, "2031": 0.39, "2032": 0.265, "2033": 0.14, "2034": 0 },
+  "table_2_1_cscf_preliminary": { "2026": 1, "2027": 1, "2028": 1, "2029": 1, "2030": 1 },
+  "table_2_3_column_B": [
+    { "cn": "26011200", "bm": 0.086 },
+    { "cn": "72011019", "bm": 1.21 },
+    { "cn": "72071111", "route": "C", "bm": 1.364 },
+    { "cn": "72071111", "route": "D", "bm": 0.475 },
+    { "cn": "72071111", "route": "E", "bm": 0.066 },
+    { "cn": "72021120", "year": 2026, "bm": 1.361 },
+    { "cn": "72021120", "year": 2028, "bm": 1.277 },
+    { "cn": "73181520", "route": "C", "bm": 1.364 },
+    { "cn": "73181535", "year": 2026, "bm": 1.154 },
+    { "cn": "73181535", "year": 2028, "bm": 1.116 }
+  ],
+  "table_2_4_algeria_731815": { "country": "Algeria", "cn": "7318 15", "direct": 3.0, "indirect": null, "total": 3.0, "withMarkup": { "2026": 3.3, "2027": 3.6, "2028": 3.9 }, "route": "C" },
+  "text_page_20": "To determine the CBAM benchmark of screws and nuts under CN 7318 15 20 the production route specified in Annex I to the Default Values Act shall be used - (C) Carbon Steel based on BF/BOF in this case. On the other hand, for the CN 7318 15 35, the CBAM benchmark is independent of the production route and instead depends on the year of production."
+}

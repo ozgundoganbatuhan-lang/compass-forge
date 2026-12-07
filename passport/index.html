@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Carbon passport · sign your embedded emissions once</title>
+  <link rel="stylesheet" href="./passport.css">
+</head>
+<body>
+  <header class="mast">
+    <p class="eyebrow">CBAMVault · supplier side</p>
+    <h1>Carbon passport</h1>
+    <p class="lede">Sign the embedded emissions of a shipment once. The passport travels with the goods: every importer that uses CBAMVault for Jira verifies it against your public key, and any edit after signing is caught.</p>
+    <p class="fine">This page runs entirely in your browser. Nothing is uploaded; there is no server. Your private key never leaves this device unless you save the key file yourself.</p>
+  </header>
+
+  <main>
+    <p id="unsupported" class="alert" hidden>This browser cannot create Ed25519 keys with WebCrypto. Use a current Chrome, Edge, Firefox or Safari.</p>
+
+    <section aria-labelledby="s1">
+      <h2 id="s1"><span class="step">1</span> Who signs</h2>
+      <div class="grid">
+        <label>Supplier legal name <input id="supplierName" autocomplete="organization" placeholder="Anatolia Demo Steel"></label>
+        <label>Supplier ID <input id="supplierId" placeholder="anatolia-demo-steel" spellcheck="false"></label>
+        <label>Key ID <input id="keyId" placeholder="anatolia-demo-steel-2026" spellcheck="false"></label>
+      </div>
+      <div class="actions">
+        <button id="generate" class="primary" type="button">Generate signing key</button>
+        <label class="filebtn">Load my key file <input id="loadKey" type="file" accept=".json,application/json"></label>
+      </div>
+      <p id="keyError" class="error" role="alert"></p>
+
+      <div id="keyCard" class="card" hidden>
+        <div class="qr" id="qr" role="img" aria-label="QR code with the key ID and public-key fingerprint"></div>
+        <dl>
+          <dt>Key ID</dt><dd id="cardKeyId"></dd>
+          <dt>Fingerprint</dt><dd id="fingerprint" class="mono strong"></dd>
+          <dt>Public key</dt><dd id="publicKey" class="mono wrap"></dd>
+          <dt>did:key</dt><dd id="did" class="mono wrap"></dd>
+        </dl>
+        <div class="actions">
+          <button id="downloadKeyCard" type="button">Download key card (public)</button>
+          <button id="downloadKeyFile" type="button">Save private key file</button>
+        </div>
+        <p class="fine">Send the <strong>key card</strong> to your customer once. Their Jira project administrator registers it in CBAMVault (Supplier keys). Read the fingerprint to them by phone or show the QR: it must match what Jira displays. Keep the <strong>private key file</strong> to sign later shipments with the same key.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="s2">
+      <h2 id="s2"><span class="step">2</span> What is declared</h2>
+      <div class="grid">
+        <label>Product <input id="product" placeholder="Hot-rolled coil"></label>
+        <label>CN code <input id="cnCode" inputmode="numeric" placeholder="7208 51 20" spellcheck="false"></label>
+        <label>Country of origin <input id="originCountry" placeholder="TR"></label>
+        <label>Tonnes <input id="tonnes" inputmode="decimal" placeholder="100"></label>
+        <label>Embedded emissions, tCO2e per tonne <input id="actualEmissions" inputmode="decimal" placeholder="1.85"></label>
+        <label>Installation <input id="installation" placeholder="Iskenderun works, BF/BOF"></label>
+        <label>Reporting period <input id="reportingPeriod" placeholder="2026"></label>
+        <label><span>Accredited verifier <span class="opt">optional</span></span> <input id="verifier"></label>
+        <label><span>Customer's Jira issue key <span class="opt">optional</span></span> <input id="issueKey" placeholder="TRADE-12" spellcheck="false"></label>
+        <label>Valid from <input id="validFrom" type="date"></label>
+        <label>Valid until <input id="validUntil" type="date"></label>
+      </div>
+      <p class="fine">With an issue key the passport is bound to that one shipment. Without it, the same file verifies on any shipment with this CN code and origin, and CBAMVault says so.</p>
+      <ul id="formErrors" class="error" role="alert"></ul>
+      <div class="actions">
+        <button id="sign" class="primary" type="button" disabled>Sign carbon passport</button>
+      </div>
+    </section>
+
+    <section id="result" aria-labelledby="s3" hidden>
+      <h2 id="s3"><span class="step">3</span> Your signed passport</h2>
+      <p><span id="selfCheck" class="chip"></span> <span id="resultLine"></span></p>
+      <div class="tabs" role="tablist">
+        <button id="tabEvidence" role="tab" aria-selected="true" aria-controls="paneEvidence" type="button">Evidence file</button>
+        <button id="tabVc" role="tab" aria-selected="false" aria-controls="paneVc" type="button">Verifiable Credential <em>interop preview</em></button>
+      </div>
+      <div id="paneEvidence" role="tabpanel">
+        <pre id="evidenceJson" tabindex="0"></pre>
+        <div class="actions"><button id="downloadEvidence" class="primary" type="button">Download .evidence.json</button></div>
+        <p class="fine">Send this file to your customer, or attach it to their Jira issue. CBAMVault checks the SHA-256 digest, the Ed25519 signature against your registered key, the validity dates, and that CN code and origin match the shipment.</p>
+      </div>
+      <div id="paneVc" role="tabpanel" hidden>
+        <p class="fine"><strong>Interop preview.</strong> The same evidence as a W3C Verifiable Credential 2.0 with a Data Integrity proof (<code>eddsa-jcs-2022</code>), signed with the same key and identified by <code>did:key</code>. CBAMVault for Jira verifies the evidence file above, not this credential. Terms outside the VC 2.0 context are plain, issuer-defined terms.
+          Specifications: <a href="https://www.w3.org/TR/vc-data-model-2.0/" rel="noopener">VC Data Model 2.0</a>, <a href="https://www.w3.org/TR/vc-data-integrity/" rel="noopener">Data Integrity 1.0</a>, <a href="https://www.w3.org/TR/vc-di-eddsa/#eddsa-jcs-2022" rel="noopener">eddsa-jcs-2022</a>, <a href="https://www.rfc-editor.org/rfc/rfc8785" rel="noopener">RFC 8785 (JCS)</a>, <a href="https://w3c-ccg.github.io/did-key-spec/" rel="noopener">did:key</a>.</p>
+        <p><span id="vcCheck" class="chip"></span></p>
+        <pre id="vcJson" tabindex="0"></pre>
+        <div class="actions"><button id="downloadVc" type="button">Download .vc.json</button></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="s4">
+      <h2 id="s4"><span class="step">4</span> Check a passport</h2>
+      <p class="fine">Open any <code>.evidence.json</code> to test it against the key loaded above. Change one digit in the file and try again: the check fails.</p>
+      <div class="actions"><label class="filebtn">Open a passport file <input id="checkFile" type="file" accept=".json,application/json"></label></div>
+      <p><span id="checkResult" class="chip" hidden></span> <span id="checkLine"></span></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Format <code>compass-evidence/v1</code>. Canonical JSON (RFC 8785), SHA-256, Ed25519 (RFC 8032) through your browser's WebCrypto. QR code by qrcode-generator (MIT, Kazuhiko Arase). Part of CBAMVault for Jira, MIT licence.</p>
+  </footer>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "name": "compass-forge",
+  "version": "1.0.0",
+  "description": "EU CBAM & EUDR supplier risk for Jira - Forge app with Rovo agent, Rovo skill and Rovo MCP tools",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "forge lint",
+    "build:report": "esbuild src/report-ui/main.js --bundle --minify --format=iife --target=es2020 --outfile=static/report/app.js",
+    "build:passport": "esbuild passport/src/main.js --bundle --minify --format=iife --target=es2022 --outfile=passport/app.js",
+    "build:portfolio": "esbuild src/portfolio-ui/main.js --bundle --minify --format=iife --target=es2020 --outfile=static/portfolio/app.js",
+    "build": "npm run build:report && npm run build:portfolio && npm run build:passport && npm run build:verifier",
+    "test:e2e": "node --test test/e2e/*.e2e.mjs",
+    "demo:harness": "node scripts/demo-harness.mjs",
+    "build:verifier": "esbuild verifier/src/main.js --bundle --minify --format=iife --target=es2020 --outfile=verifier/app.js",
+    "verify:pack": "node scripts/verify-pack.mjs",
+    "audit:official": "node scripts/audit-official-defaults.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@forge/api": "^8.5.1",
+    "@forge/bridge": "^7.4.0",
+    "@forge/kvs": "^2.1.3",
+    "@forge/react": "^12.6.0",
+    "@forge/resolver": "^2.0.2",
+    "@noble/ed25519": "^3.2.0",
+    "@noble/hashes": "^2.4.0",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.2",
+    "qrcode-generator": "^2.0.4"
+  }
+}
