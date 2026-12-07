@@ -5,7 +5,8 @@ seconds carry the differentiator:** a tampered passport is refused, and an audit
 
 Devpost rule: under 5 minutes, public on YouTube, shows the app running on Atlassian, no third-party trademarks or
 copyrighted music without permission. Judges need not watch past 3:00, so nothing essential comes after it. Record at 1080p
-in the presenter's own voice (no synthetic voice in the final cut).
+in the presenter's own voice, or with a disclosed synthetic voice: the 2026 rules do not restrict synthetic narration
+(checked 7 Dec 2026). The rendered v1 (Charon, Google Cloud TTS) is described in `docs/video/cbam-v1-script.md`.
 
 **Before recording**
 - Panel scenes: fictional KAN-1 hot-rolled coil (`CN: 7208 51 20 / Origin: TR / Tonnes: 100 / Quarter: 3`), no key, no
